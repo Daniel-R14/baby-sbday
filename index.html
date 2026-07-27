@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>baby's bday 💕</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink-1:#ffd6e6;
+    --pink-2:#ff9ebf;
+    --pink-3:#ff77a9;
+    --cherry:#b3123a;
+    --cherry-dark:#7d0c28;
+    --gold:#f6c453;
+    --cream:#fff6f8;
+  }
+
+  *{box-sizing:border-box;}
+
+  html,body{
+    margin:0;
+    padding:0;
+    min-height:100vh;
+    width:100%;
+    overflow-x:hidden;
+    font-family:'Quicksand', sans-serif;
+    background:linear-gradient(160deg, var(--pink-1) 0%, var(--pink-2) 55%, var(--pink-3) 100%);
+    color:var(--cherry-dark);
+  }
+
+  .scene{
+    position:relative;
+    min-height:100vh;
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:40px 20px;
+    text-align:center;
+    overflow:hidden;
+  }
+
+  /* ---------- floating hearts ---------- */
+  .hearts{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:0;
+  }
+  .heart{
+    position:absolute;
+    bottom:-60px;
+    font-size:22px;
+    color:var(--cherry);
+    opacity:.75;
+    animation:floatUp linear infinite;
+    filter:drop-shadow(0 0 2px rgba(179,18,58,.25));
+  }
+  @keyframes floatUp{
+    0%{ transform:translateY(0) translateX(0) rotate(0deg); opacity:0; }
+    10%{ opacity:.8; }
+    100%{ transform:translateY(-115vh) translateX(var(--drift,20px)) rotate(360deg); opacity:0; }
+  }
+
+  /* ---------- countdown screen ---------- */
+  .lock-screen{ position:relative; z-index:1; max-width:640px; }
+
+  .eyebrow{
+    font-size:14px;
+    letter-spacing:.35em;
+    text-transform:uppercase;
+    color:var(--cherry);
+    font-weight:600;
+    margin-bottom:10px;
+  }
+
+  .name-script{
+    font-family:'Great Vibes', cursive;
+    font-size:clamp(48px, 9vw, 88px);
+    color:var(--cherry);
+    line-height:1;
+    margin:0 0 6px 0;
+    text-shadow:0 2px 12px rgba(179,18,58,.25);
+  }
+
+  .subtitle{
+    font-size:16px;
+    color:var(--cherry-dark);
+    opacity:.85;
+    margin-bottom:36px;
+  }
+
+  .countdown{
+    display:flex;
+    gap:14px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-bottom:30px;
+  }
+
+  .unit{
+    background:rgba(255,255,255,.55);
+    border:2px solid rgba(179,18,58,.25);
+    backdrop-filter:blur(6px);
+    border-radius:18px;
+    padding:16px 14px;
+    min-width:76px;
+  }
+
+  .unit .num{
+    font-size:clamp(28px, 6vw, 42px);
+    font-weight:700;
+    color:var(--cherry);
+    line-height:1;
+    font-variant-numeric:tabular-nums;
+  }
+
+  .unit .label{
+    font-size:11px;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    margin-top:6px;
+    color:var(--cherry-dark);
+    opacity:.75;
+  }
+
+  .lock-note{
+    font-size:14px;
+    color:var(--cherry-dark);
+    opacity:.7;
+    max-width:420px;
+    margin:0 auto;
+  }
+
+  .lock-icon{
+    font-size:34px;
+    margin-bottom:18px;
+    display:inline-block;
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{ transform:scale(1); }
+    50%{ transform:scale(1.12); }
+  }
+
+  /* ---------- reveal screen ---------- */
+  .reveal{
+    position:relative;
+    z-index:1;
+    max-width:680px;
+    width:100%;
+    margin:0 auto;
+    display:none;
+  }
+  .reveal.show{ display:flex; flex-direction:column; align-items:center; animation:revealIn 1.1s ease; }
+  @keyframes revealIn{
+    0%{ opacity:0; transform:translateY(24px) scale(.97); }
+    100%{ opacity:1; transform:translateY(0) scale(1); }
+  }
+
+  .cake{
+    font-size:56px;
+    margin-bottom:8px;
+  }
+
+  .title-script{
+    font-family:'Great Vibes', cursive;
+    font-size:clamp(40px, 8vw, 64px);
+    color:var(--cherry);
+    margin:0 0 4px 0;
+  }
+
+  .full-name{
+    font-family:'Great Vibes', cursive;
+    font-size:clamp(30px, 6vw, 46px);
+    color:var(--cherry);
+    margin:0 0 24px 0;
+  }
+
+  .message-card{
+    background:rgba(255,246,248,.85);
+    border:2px solid rgba(179,18,58,.2);
+    border-radius:22px;
+    padding:30px 26px;
+    box-shadow:0 12px 40px rgba(179,18,58,.15);
+    text-align:left;
+    font-size:17px;
+    line-height:1.75;
+    color:var(--cherry-dark);
+  }
+
+  .signature{
+    display:block;
+    text-align:right;
+    margin-top:18px;
+    font-family:'Great Vibes', cursive;
+    font-size:26px;
+    color:var(--cherry);
+  }
+
+  .music-box{
+    margin-top:34px;
+  }
+
+  .music-label{
+    font-size:13px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--cherry);
+    font-weight:700;
+    margin-bottom:14px;
+  }
+
+  .player-frame{
+    position:relative;
+    display:block;
+    max-width:480px;
+    margin:0 auto;
+    border-radius:18px;
+    overflow:hidden;
+    border:2px solid rgba(179,18,58,.25);
+    box-shadow:0 10px 30px rgba(179,18,58,.18);
+    text-decoration:none;
+  }
+
+  .player-frame img{
+    display:block;
+    width:100%;
+    height:auto;
+  }
+
+  .play-overlay{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(0,0,0,.15);
+    transition:background .2s ease;
+  }
+
+  .player-frame:hover .play-overlay{
+    background:rgba(0,0,0,.3);
+  }
+
+  .play-overlay .play-btn{
+    width:64px;
+    height:64px;
+    border-radius:50%;
+    background:var(--cherry);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:26px;
+    box-shadow:0 6px 18px rgba(0,0,0,.35);
+  }
+
+  .music-toggle{
+    margin-top:14px;
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+
+  .music-toggle button{
+    font-family:'Quicksand', sans-serif;
+    font-weight:600;
+    font-size:14px;
+    padding:10px 20px;
+    border-radius:999px;
+    border:2px solid var(--cherry);
+    background:transparent;
+    color:var(--cherry);
+    cursor:pointer;
+    transition:all .2s ease;
+  }
+  .music-toggle button.active,
+  .music-toggle button:hover{
+    background:var(--cherry);
+    color:#fff;
+  }
+
+  .footer-note{
+    margin-top:26px;
+    font-size:13px;
+    opacity:.6;
+  }
+
+  @media (max-width:480px){
+    .unit{ min-width:64px; padding:12px 8px; }
+    .message-card{ padding:22px 18px; font-size:15.5px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<!-- ===== LOCK / COUNTDOWN SCREEN ===== -->
+<div class="scene" id="lockScene">
+  <div class="lock-screen">
+    <div class="lock-icon">🔒💗</div>
+    <div class="eyebrow">Un secret se prépare pour</div>
+    <h1 class="name-script">Annabelle</h1>
+    <p class="subtitle">Reviens ici le jour J pour découvrir ta surprise...</p>
+
+    <div class="countdown">
+      <div class="unit"><div class="num" id="days">00</div><div class="label">jours</div></div>
+      <div class="unit"><div class="num" id="hours">00</div><div class="label">heures</div></div>
+      <div class="unit"><div class="num" id="minutes">00</div><div class="label">minutes</div></div>
+      <div class="unit"><div class="num" id="seconds">00</div><div class="label">secondes</div></div>
+    </div>
+
+    <p class="lock-note">Le message et la musique resteront verrouillés jusqu'à ton anniversaire, le 29 juillet à minuit (heure de Houston) 🎁</p>
+  </div>
+</div>
+
+<!-- ===== REVEAL SCREEN ===== -->
+<div class="scene reveal" id="revealScene">
+  <div class="cake">🎂🎉</div>
+  <h2 class="title-script">Joyeux Anniversaire</h2>
+  <h3 class="full-name">Kore V Annabelle</h3>
+
+  <div class="message-card">
+    Joyeuse anniversaire à celle qui a changé ma définition du bonheur. Aujourd'hui, je te souhaite de réussir dans tous tes projets, d'avoir une santé de fer, et de continuer à briller comme tu le fais si bien. Tu es une personne magnifique que j'admire profondément, et je prie pour que Dieu continue de te bénir et de te protéger chaque jour.
+    <br><br>
+    Joyeux anniversaire ma poupée, Love ❤️.
+    <span class="signature">— pour toi, ma poupée<br>DRK</span>
+  </div>
+
+  <div class="music-box">
+    <div class="music-label">🎵 Die With A Smile — Lady Gaga &amp; Bruno Mars</div>
+    <a id="player" class="player-frame" href="https://www.youtube.com/watch?v=kPa7bsKwL-c" target="_blank" rel="noopener">
+      <img id="playerThumb" src="https://img.youtube.com/vi/kPa7bsKwL-c/hqdefault.jpg" alt="Die With A Smile">
+      <span class="play-overlay"><span class="play-btn">▶</span></span>
+    </a>
+    <div class="music-toggle">
+      <button id="btnOfficial" class="active" onclick="playOfficial()">Version originale</button>
+      <button id="btnAcoustic" onclick="playAcoustic()">Version acoustique (à partir de 2:30)</button>
+    </div>
+  </div>
+
+  <p class="footer-note">Fait avec ❤️ rien que pour toi.</p>
+</div>
+
+<script>
+  /* ---------- floating hearts background ---------- */
+  const heartsContainer = document.getElementById('hearts');
+  const heartSymbols = ['💗','💕','❤️','💖','💘'];
+  function spawnHeart(){
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.textContent = heartSymbols[Math.floor(Math.random()*heartSymbols.length)];
+    const left = Math.random()*100;
+    const duration = 8 + Math.random()*10;
+    const size = 16 + Math.random()*22;
+    const drift = (Math.random()*160 - 80) + 'px';
+    h.style.left = left + 'vw';
+    h.style.fontSize = size + 'px';
+    h.style.animationDuration = duration + 's';
+    h.style.setProperty('--drift', drift);
+    heartsContainer.appendChild(h);
+    setTimeout(()=> h.remove(), duration*1000 + 500);
+  }
+  setInterval(spawnHeart, 450);
+  for(let i=0;i<12;i++) setTimeout(spawnHeart, i*300);
+
+  /* ---------- countdown ---------- */
+  // 29 juillet 2026, 00h00 heure de Houston (CDT, UTC-5) = 05:00 UTC
+  const target = new Date('2026-07-29T05:00:00Z').getTime();
+
+  const lockScene = document.getElementById('lockScene');
+  const revealScene = document.getElementById('revealScene');
+
+  function updateCountdown(){
+    const now = Date.now();
+    const diff = target - now;
+
+    if(diff <= 0){
+      lockScene.style.display = 'none';
+      revealScene.classList.add('show');
+      clearInterval(timer);
+      return;
+    }
+
+    const d = Math.floor(diff / (1000*60*60*24));
+    const h = Math.floor((diff / (1000*60*60)) % 24);
+    const m = Math.floor((diff / (1000*60)) % 60);
+    const s = Math.floor((diff / 1000) % 60);
+
+    document.getElementById('days').textContent = String(d).padStart(2,'0');
+    document.getElementById('hours').textContent = String(h).padStart(2,'0');
+    document.getElementById('minutes').textContent = String(m).padStart(2,'0');
+    document.getElementById('seconds').textContent = String(s).padStart(2,'0');
+  }
+
+  const timer = setInterval(updateCountdown, 1000);
+  updateCountdown();
+
+  /* ---------- music (redirige vers YouTube, ne charge pas d'iframe) ---------- */
+  const player = document.getElementById('player');
+  const playerThumb = document.getElementById('playerThumb');
+  const OFFICIAL_ID = 'kPa7bsKwL-c';
+  const ACOUSTIC_ID = 'wAyN-79wqqA';
+
+  function setLink(id, startSeconds){
+    const t = startSeconds ? `&t=${startSeconds}s` : '';
+    player.href = `https://www.youtube.com/watch?v=${id}${t}`;
+    playerThumb.src = `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
+  }
+
+  function playOfficial(){
+    setLink(OFFICIAL_ID, 0);
+    document.getElementById('btnOfficial').classList.add('active');
+    document.getElementById('btnAcoustic').classList.remove('active');
+  }
+
+  function playAcoustic(){
+    setLink(ACOUSTIC_ID, 150); // démarre exactement à 2min30
+    document.getElementById('btnAcoustic').classList.add('active');
+    document.getElementById('btnOfficial').classList.remove('active');
+  }
+
+  // lien par défaut prêt dès la révélation
+  playOfficial();
+</script>
+
+</body>
+</html>
